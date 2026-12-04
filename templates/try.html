@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h1>Weather Forecasts</h1>
+<table border='1'>
+    <tr>
+        
+        <th>Temperature</th>
+        <th>Wind Speed</th>
+        <th>Precipitation</th>
+        <th>Good Condition</th>
+        <th>Bad Condition</th>
+    </tr>
+    {% for forecast in forecasts %}
+    <tr>
+      
+      
+        <td>{{ forecast.temperature }}</td>
+        <td>{{ forecast.wind_speed }}</td>
+        <td>{{ forecast.precipitation }}</td>
+        <td>{{ forecast.good_condition }}</td>
+        <td>{{ forecast.bad_condition }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock content %}

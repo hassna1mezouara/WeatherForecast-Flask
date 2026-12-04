@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projet Flask</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <style>
+        
+
+   h1{ text-align: center;
+    font-family: Arial, sans-serif; /* Police de caractères */
+    font-size: 36px; /* Taille de police */
+    color: #ce1ad7; /* Couleur du texte */
+    text-decoration: underline; /* Soulignement du texte */
+    text-decoration-color: #0a0718; /* Couleur du soulignement */
+
+}
+h3{ text-align: center;
+    font-family: Arial, Helvetica, sans-serif, sans-serif; /* Police de caractères */
+    font-size: 36px; /* Taille de police */
+    color: #cb3ac9; /* Couleur du texte */
+    text-decoration: underline; /* Soulignement du texte */
+    text-decoration-color: #0a0718;
+}
+        img {
+            width: 70px; 
+            height: auto; 
+        }
+        p {
+            border: 7px solid rgb(222, 161, 216);
+            border-radius: 10px; 
+        
+            
+        }
+        .blue-background{background-color: #7968c2; }
+       
+        .bouton-entoure {
+    background-color: transparent;
+    border: 3px solid rgb(38, 255, 0);
+    border-radius: 1px;
+    padding: 2px 20;
+    color: black;
+    font-size: 15px;
+}
+.bouton-entouree {
+    background-color: transparent;
+    border: 3px solid rgb(235, 57, 13);
+    border-radius: 1px;
+    padding: 2px 20px;
+    color: black;
+    font-size: 15px;}
+    .red-text {
+    color: red;
+}
+.red-text {
+    color: rgb(13, 13, 14);
+}
+.orange-text{ color: rgb(250, 159, 39);}
+
+
+
+.row{ font-size: 18px;}
+.col {
+    margin-bottom: 15px; 
+}
+
+.bold-text {
+    font-weight: bold; 
+}
+.bleu-text{ color: rgb(104, 111, 247);}
+.or-text  { color: rgba(186, 106, 21, 0.534);}
+body {
+      background-image: url('static/ima.jpg'); /* Chemin vers votre image */
+      background-size: cover; /* Ajuste la taille de l'image pour couvrir toute la page */
+      background-position: center; /* Centre l'image horizontalement et verticalement */
+    }
+ .color{ background-color:white;} 
+ 
+ .bordure-div {
+        border: 3px solid black; /* Définir l'épaisseur et le style de la bordure */
+        padding: 10px; /* Espace à l'intérieur de la bordure */
+        margin: 10px; /* Espace à l'extérieur de la bordure */
+    }
+
+ 
+        </style>
+</head>
+<body>
+    {% block content%} 
+
+    {% endblock %}
+</body>
+</html>

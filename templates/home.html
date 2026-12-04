@@ -1,0 +1,114 @@
+
+{% extends "layout.html" %}
+
+{% block content %}
+
+<p>
+    <h1>Météo Essaouira</h1>
+    <h3>{{ Lyouma }}</h2>
+    <h2>{{ d }}</h2> 
+    <div class="color encadrement">
+    <div class=" bordure-div ">
+    <div class="container ">
+        <div class="row">
+            {% for d in data %}
+
+    <div class="col red-text  bold-text " > 
+                   {{ d.temps }}:00 
+            
+                 </div>
+
+             {% endfor %}
+         
+
+            </div>
+        </div>
+
+
+
+        <div class="container">
+            <div class="row">
+                {% for d in data %}
+                    <div class="col"> 
+                        
+                        <img src="{{ url_for('static',filename=d.image) }}">
+                     
+                    </div>
+                 {% endfor %}
+                </div>
+            </div>
+
+
+
+        <div class="container">
+            <div class="row" id="temperature-row">
+                {% for d in data %}
+                    <div class="col orange-text  bold-text "> 
+                        {{ d.temperature }}°C
+                     </div>
+                 {% endfor %}
+                </div>
+            </div>
+
+
+
+
+            <div class="container">
+                <div class="row" class="nn">
+                    {% for d in data %}
+                        <div class="col bleu-text  bold-text "> 
+                            {{ d.precipitation }}mm
+                         </div>
+                     {% endfor %}
+                    </div>
+                </div>
+                
+
+
+                
+            <div class="container">
+                <div class="row">
+                    {% for d in data %}
+                        <div class="col or-text  bold-text "> 
+                            {{ d.wind }}km/h 
+
+                         </div>
+                         {% endfor %}
+                    </div>
+                </div>
+                <div class="container">
+                    <div class="row" class="nn">
+                        {% for d in data %}
+                        <div class="col or-text  bold-text "> 
+                        {%if d.temps <= act%}
+                            <form action="/good_condition" method="POST" >
+                                <input  class="bouton-entoure"type="submit" value="bonne" >
+                                <input type="hidden"  name="temperature" value="{{ d.temperature }}"  >
+                                <input type="hidden"  name="rain" value="{{ d.precipitation }}"  >
+                                <input type="hidden" name="wind" value="{{  d.wind }}"  >
+                             </form>
+                             <form action='/bad_condition' method='POST' >
+                             <input class="bouton-entouree"   type="submit" value="mouvaise" >
+                            <input type="hidden"   name="temperature" value="{{ d.temperature }}"  >
+                            <input type="hidden" name="rain" value="{{ d.precipitation }}"  >
+                            <input type="hidden" name="wind" value="{{  d.wind }}"  >
+                            </form>
+                          
+                            {%else%} 
+                            pb= {{p}}
+                            pm={{pp}}
+                            {% endif%}
+                        </div>
+
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            </div>
+         
+            good{{val}}
+            bad{{vall}}
+            </p>
+        
+{% endblock %}
+            
